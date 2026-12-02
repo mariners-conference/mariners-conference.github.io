@@ -2,7 +2,14 @@
 import LoadingLogo from "./LoadingLogo.astro";
 ---
 
-<div id="loading-screen" class="loading-screen">
+<noscript
+  ><style>
+    .loading-screen {
+      display: none;
+    }
+  </style></noscript
+>
+<div id="loading-screen" class="loading-screen" aria-hidden="true">
   <div class="loading-content">
     <LoadingLogo />
     <div class="loading-bar-track">

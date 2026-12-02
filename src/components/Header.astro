@@ -5,17 +5,17 @@ interface Props {
 const { links } = Astro.props;
 ---
 
-<header class="header" id="site-header">
-  <div class="header-logo">
-    <a href="/">
-      <span class="brand-primary">Mariners'</span>
-      <span class="brand-secondary">Conference</span>
-    </a>
-  </div>
-  <nav class="header-nav" id="header-nav">
-    {links.map((l) => <a href={l.href}>{l.label}</a>)}
+<header class="header">
+  <a href="/" class="header-name">mariners-conference</a>
+  <nav aria-label="ページ内">
+    <ul class="header-nav">
+      {
+        links.map((l) => (
+          <li>
+            <a href={l.href}>{l.label}</a>
+          </li>
+        ))
+      }
+    </ul>
   </nav>
-  <button class="menu-btn" id="mobile-menu-btn" aria-label="メニュー">
-    <span></span><span></span>
-  </button>
 </header>
